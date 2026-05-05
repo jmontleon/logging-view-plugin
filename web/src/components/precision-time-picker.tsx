@@ -4,8 +4,8 @@ import {
   Menu,
   MenuContent,
   MenuItem,
+  MenuItemProps,
   MenuList,
-  Popper,
   TextInput,
   ValidatedOptions,
 } from '@patternfly/react-core';
@@ -86,67 +86,69 @@ export const PrecisionTimePicker: React.FC<PrecisionTimePickerProps> = ({ onChan
     closeMenu();
   };
 
-  const onDocumentClick = (event: MouseEvent | undefined) => {
-    if (
-      inputRef.current !== event?.target &&
-      !menuRef.current?.contains(event?.target as HTMLElement)
-    ) {
-      closeMenu();
-    }
-  };
-
-  const handleMenuSelect = (_?: React.MouseEvent, itemId?: string | number) => {
+  const handleMenuSelect = (_?: React.MouseEvent, itemId?: MenuItemProps['itemId']) => {
     if (itemId && typeof itemId === 'string') {
       handleValueChange(itemId);
     }
   };
 
-  const popper = (
-    <Menu
-      id="time-select-menu"
-      onSelect={handleMenuSelect}
-      className="lv-plugin__time-picker__time-options"
-      ref={menuRef}
-    >
-      <MenuContent>
-        <MenuList>
-          {timeMenuItems.map((item, index) => (
-            <MenuItem key={index} onClick={() => handleValueChange(item)} ref={null} itemID={item}>
-              {item}
-            </MenuItem>
-          ))}
-        </MenuList>
-      </MenuContent>
-    </Menu>
-  );
+  React.useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      if (
+        inputRef.current !== event?.target &&
+        !menuRef.current?.contains(event?.target as HTMLElement)
+      ) {
+        closeMenu();
+      }
+    };
 
-  const trigger = (
-    <div>
-      <TextInput
-        value={value}
-        onFocus={openMenu}
-        type="text"
-        onChange={(_event, changedValue: string) => handleValueChange(changedValue)}
-        aria-label="Precision time picker"
-        isRequired
-        validated={isValid ? undefined : ValidatedOptions.error}
-        className="lv-plugin__time-picker__input"
-        ref={inputRef}
-      />
-      {!isValid && (
-        <HelperText className="lv-plugin__time-picker__error">
-          <HelperTextItem variant="error">{t('Invalid time format')}</HelperTextItem>
-        </HelperText>
-      )}
-    </div>
-  );
+    if (isMenuOpen) {
+      document.addEventListener('click', onDocumentClick);
+    }
+
+    return () => {
+      document.removeEventListener('click', onDocumentClick);
+    };
+  }, [isMenuOpen, closeMenu]);
 
   return (
-    <Popper
-      trigger={trigger}
-      popper={popper}
-      isVisible={isMenuOpen}
-      onDocumentClick={onDocumentClick}
-    />
+    <div style={{ position: 'relative' }}>
+      <div>
+        <TextInput
+          value={value}
+          onFocus={openMenu}
+          type="text"
+          onChange={(_event, changedValue: string) => handleValueChange(changedValue)}
+          aria-label="Precision time picker"
+          isRequired
+          validated={isValid ? undefined : ValidatedOptions.error}
+          className="lv-plugin__time-picker__input"
+          ref={inputRef}
+        />
+        {!isValid && (
+          <HelperText className="lv-plugin__time-picker__error">
+            <HelperTextItem variant="error">{t('Invalid time format')}</HelperTextItem>
+          </HelperText>
+        )}
+      </div>
+      {isMenuOpen && (
+        <Menu
+          id="time-select-menu"
+          onSelect={handleMenuSelect}
+          className="lv-plugin__time-picker__time-options"
+          ref={menuRef}
+        >
+          <MenuContent>
+            <MenuList>
+              {timeMenuItems.map((item, index) => (
+                <MenuItem key={index} onClick={() => handleValueChange(item)} ref={null} itemID={item}>
+                  {item}
+                </MenuItem>
+              ))}
+            </MenuList>
+          </MenuContent>
+        </Menu>
+      )}
+    </div>
   );
 };

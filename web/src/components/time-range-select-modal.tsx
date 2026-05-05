@@ -3,7 +3,9 @@ import {
   Button,
   DatePicker,
   Modal,
-  ModalBoxBody,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import React from 'react';
@@ -148,33 +150,15 @@ export const TimeRangeSelectModal: React.FC<TimeRangeSelectModalProps> = ({
       id="date-time-picker-modal"
       className="modal-dialog lv-plugin__time-range-modal"
       variant={ModalVariant.small}
-      title="Custom time range"
       position="top"
       isOpen
       onEscapePress={onClose}
       onClose={onClose}
-      showClose={false}
-      hasNoBodyWrapper={true}
       aria-label="date-time-picker-modal"
       data-test={TestIds.TimeRangeSelectModal}
-      footer={
-        <div className="lv-plugin__time-range-modal__footer">
-          <Button
-            key="confirm"
-            variant="primary"
-            onClick={handleSelectRange}
-            isDisabled={!isRangeSelected || !isRangeValid}
-            data-test={TestIds.TimeRangeDropdownSaveButton}
-          >
-            {t('Save')}
-          </Button>
-          <Button key="cancel" variant="secondary" onClick={onClose}>
-            {t('Cancel')}
-          </Button>
-        </div>
-      }
     >
-      <ModalBoxBody
+      <ModalHeader title="Custom time range" />
+      <ModalBody
         className="lv-plugin__time-range-modal__body"
         data-test={TestIds.TimeRangeSelectModal}
       >
@@ -201,7 +185,23 @@ export const TimeRangeSelectModal: React.FC<TimeRangeSelectModalProps> = ({
             />
           )}
         </div>
-      </ModalBoxBody>
+      </ModalBody>
+      <ModalFooter>
+        <div className="lv-plugin__time-range-modal__footer">
+          <Button
+            key="confirm"
+            variant="primary"
+            onClick={handleSelectRange}
+            isDisabled={!isRangeSelected || !isRangeValid}
+            data-test={TestIds.TimeRangeDropdownSaveButton}
+          >
+            {t('Save')}
+          </Button>
+          <Button key="cancel" variant="secondary" onClick={onClose}>
+            {t('Cancel')}
+          </Button>
+        </div>
+      </ModalFooter>
     </Modal>
   );
 };

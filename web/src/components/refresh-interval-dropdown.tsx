@@ -1,6 +1,7 @@
 import {
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   FormGroup,
   MenuToggle,
@@ -89,7 +90,7 @@ export const RefreshIntervalDropdown: React.FC<RefreshIntervalDropdownProps> = (
     <FormGroup fieldId="logs-refresh-interval" data-test={TestIds.RefreshIntervalDropdown}>
       <Dropdown
         isOpen={isOpen}
-        onSelect={() => setIsOpen(false)}
+        onSelect={(_event?: React.MouseEvent<Element, MouseEvent>, _value?: DropdownItemProps['value']) => setIsOpen(false)}
         onOpenChange={(isOpenVal: boolean) => setIsOpen(isOpenVal)}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
           <MenuToggle

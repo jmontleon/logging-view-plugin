@@ -197,7 +197,7 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
 
   const handleSelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     const selectedValue = isOption(value) ? value.value : String(value);
 

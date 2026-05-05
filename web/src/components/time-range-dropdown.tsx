@@ -119,7 +119,7 @@ export const TimeRangeDropdown: React.FC<TimeRangeDropdownProps> = ({
       <FormGroup fieldId="logs-time-range" data-test={TestIds.TimeRangeDropdown}>
         <Dropdown
           isOpen={isOpen}
-          onSelect={() => setIsOpen(false)}
+          onSelect={(_event, _value) => setIsOpen(false)}
           onOpenChange={(isOpenVal: boolean) => setIsOpen(isOpenVal)}
           toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
             <MenuToggle

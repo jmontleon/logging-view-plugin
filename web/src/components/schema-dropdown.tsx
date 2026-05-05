@@ -4,6 +4,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
 } from '@patternfly/react-core';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +26,7 @@ export const SchemaDropdown: React.FC<SchemaDropdownProps> = ({ onSchemaSelected
   const onToggle = () => setIsOpen(!isOpen);
   const onSelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     if (value != schema) {
       onSchemaSelected?.(value as Schema);

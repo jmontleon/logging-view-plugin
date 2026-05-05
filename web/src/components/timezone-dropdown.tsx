@@ -167,7 +167,7 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    selectedValue: string | number | undefined,
+    selectedValue: SelectOptionProps['value'],
   ) => {
     if (
       selectedValue &&
@@ -309,8 +309,8 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
       isScrollable
     >
       {filterValue ? (
-        <SelectGroup label={t('All Timezones')}>
-          <SelectList>
+        <SelectList>
+          <SelectGroup label={t('All Timezones')}>
             {selectOptions.map((option, index) => (
               <SelectOption
                 key={option.value || option.children}
@@ -321,37 +321,33 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                 ref={null}
               />
             ))}
-          </SelectList>
-        </SelectGroup>
+          </SelectGroup>
+        </SelectList>
       ) : (
-        <>
+        <SelectList id="timezone-select-typeahead-listbox">
           <SelectGroup label={t('Common Timezones')}>
-            <SelectList>
-              {commonTimezoneOptions.map((option, index) => (
-                <SelectOption
-                  key={option.value || option.children}
-                  isFocused={focusedItemIndex === index}
-                  id={option.value as string}
-                  {...option}
-                  ref={null}
-                />
-              ))}
-            </SelectList>
+            {commonTimezoneOptions.map((option, index) => (
+              <SelectOption
+                key={option.value || option.children}
+                isFocused={focusedItemIndex === index}
+                id={option.value as string}
+                {...option}
+                ref={null}
+              />
+            ))}
           </SelectGroup>
           <SelectGroup label={t('All Timezones')}>
-            <SelectList id="timezone-select-typeahead-listbox">
-              {selectOptions.map((option, index) => (
-                <SelectOption
-                  key={option.value || option.children}
-                  isFocused={focusedItemIndex === index}
-                  id={option.value as string}
-                  {...option}
-                  ref={null}
-                />
-              ))}
-            </SelectList>
+            {selectOptions.map((option, index) => (
+              <SelectOption
+                key={option.value || option.children}
+                isFocused={focusedItemIndex === index}
+                id={option.value as string}
+                {...option}
+                ref={null}
+              />
+            ))}
           </SelectGroup>
-        </>
+        </SelectList>
       )}
     </Select>
   );

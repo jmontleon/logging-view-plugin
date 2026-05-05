@@ -4,11 +4,12 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   TextInput,
-  ToolbarChip,
-  ToolbarChipGroup,
   ToolbarFilter,
   ToolbarGroup,
+  ToolbarLabel,
+  ToolbarLabelGroup,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
 import React, { useEffect } from 'react';
@@ -91,7 +92,7 @@ export const AttributeFilter: React.FC<AttributeFilterProps> = ({
 
   const handleAttributeSelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'],
   ) => {
     if (typeof value === 'string') {
       setSelectedAttributeId(value);
@@ -139,7 +140,7 @@ export const AttributeFilter: React.FC<AttributeFilterProps> = ({
   };
 
   const handleDeleteAttributeValue =
-    (attribute: string) => (_category: string | ToolbarChipGroup, chip: string | ToolbarChip) => {
+    (attribute: string) => (_category: string | ToolbarLabelGroup, chip: string | ToolbarLabel) => {
       filters?.[attribute]?.delete(chip as string);
       onFiltersChange?.({
         ...filters,
@@ -238,9 +239,9 @@ export const AttributeFilter: React.FC<AttributeFilterProps> = ({
         {attributeList.map((attribute) => (
           <ToolbarFilter
             key={`toolbar-filter-${attribute.id}`}
-            chips={Array.from(filters[attribute.id] ?? [])}
-            deleteChip={handleDeleteAttributeValue(attribute.id)}
-            deleteChipGroup={handleDeleteAttributeGroup(attribute.id)}
+            labels={Array.from(filters[attribute.id] ?? [])}
+            deleteLabel={handleDeleteAttributeValue(attribute.id)}
+            deleteLabelGroup={handleDeleteAttributeGroup(attribute.id)}
             categoryName={attribute.name}
           >
             {selectedAttributeId === attribute.id && renderAttributeValueComponent(attribute)}
