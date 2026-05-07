@@ -8,8 +8,8 @@ import {
   SelectList,
   SelectOption,
   Toolbar,
-  ToolbarLabel,
-  ToolbarLabelGroup,
+  ToolbarChip,
+  ToolbarChipGroup,
   ToolbarContent,
   ToolbarFilter,
   ToolbarGroup,
@@ -131,8 +131,8 @@ export const LogsToolbar: React.FC<LogsToolbarProps> = ({
     : new Set();
 
   const onDeleteSeverityFilter = (
-    _category: string | ToolbarLabelGroup,
-    chip: string | ToolbarLabel,
+    _category: string | ToolbarChipGroup,
+    chip: string | ToolbarChip,
   ) => {
     severityFilter.delete(chip.toString() as Severity);
     const newFilters = { ...(filters ?? {}), severity: severityFilter };
@@ -202,9 +202,9 @@ export const LogsToolbar: React.FC<LogsToolbarProps> = ({
 
         <ToolbarGroup>
           <ToolbarFilter
-            labels={severityFilterArray}
-            deleteLabel={onDeleteSeverityFilter}
-            deleteLabelGroup={onDeleteSeverityGroup}
+            chips={severityFilterArray}
+            deleteChip={onDeleteSeverityFilter}
+            deleteChipGroup={onDeleteSeverityGroup}
             categoryName="Severity"
             className="lv-plugin__severity-filter"
             data-test={TestIds.SeverityDropdown}

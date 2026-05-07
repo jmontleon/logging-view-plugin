@@ -190,7 +190,7 @@ const LogsDetailPage: React.FC<LogsDetailPageProps> = ({
   }, [resultIsMetric]);
 
   return (
-    <PageSection hasBodyWrapper={false}>
+    <PageSection>
       <Grid hasGutter>
         <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
           <Title headingLevel="h1" size="lg">

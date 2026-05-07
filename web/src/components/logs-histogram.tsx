@@ -1,14 +1,12 @@
 import {
-	ChartLegendTooltipProps
-} from '@patternfly/react-charts';
-import {
 	Chart,
 	ChartAxis,
 	ChartBar,
 	ChartLegendTooltip,
+	ChartLegendTooltipProps,
 	ChartStack,
 	createContainer
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { getResizeObserver } from '@patternfly/react-core';
 import { Alert, Card, CardBody } from '@patternfly/react-core';
 import React from 'react';
@@ -192,7 +190,7 @@ const HistogramTooltip: React.FC<
     <>
       <ChartLegendTooltip
         {...fixedProps}
-        title={(datum) => dateToFormat(datum.x ?? 0, getTimeFormatFromInterval(interval), timezone)}
+        title={(datum: any) => dateToFormat(datum.x ?? 0, getTimeFormatFromInterval(interval), timezone)}
         constrainToVisibleArea
       />
       <line

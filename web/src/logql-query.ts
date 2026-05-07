@@ -25,7 +25,7 @@ const parseMatchers = (
   syntaxTree.iterate({
     from: node.from,
     to: node.to,
-    enter(selectorsNode) {
+    enter(selectorsNode: SyntaxNodeRef) {
       if (selectorsNode.name === 'Identifier') {
         label = query.slice(selectorsNode.from, selectorsNode.to);
 
@@ -40,7 +40,7 @@ const parseMatchers = (
         return false;
       }
     },
-    leave(selectorsNode) {
+    leave(selectorsNode: SyntaxNodeRef) {
       if (selectorsNode.name === 'Matcher') {
         matchers.push({ label, operator, value });
       }
@@ -61,7 +61,7 @@ const parseLineFilters = (
   syntaxTree.iterate({
     from: node.from,
     to: node.to,
-    enter(selectorsNode) {
+    enter(selectorsNode: SyntaxNodeRef) {
       if (
         ['PipeExact', 'PipeMatch', 'PipePattern', 'Npa', 'Eq', 'Neq', 'Re', 'Nre'].includes(
           selectorsNode.name,
@@ -76,7 +76,7 @@ const parseLineFilters = (
         return false;
       }
     },
-    leave(selectorsNode) {
+    leave(selectorsNode: SyntaxNodeRef) {
       if (selectorsNode.name === 'LineFilter') {
         lineFilters.push({ operator, value });
       }
@@ -98,7 +98,7 @@ const parsePipelineStages = (
   syntaxTree.iterate({
     from: node.from,
     to: node.to,
-    enter(selectorsNode) {
+    enter(selectorsNode: SyntaxNodeRef) {
       if (
         ['Pipe', 'PipeExact', 'PipeMatch', 'Eq', 'Neq', 'Re', 'Nre'].includes(selectorsNode.name)
       ) {
@@ -127,7 +127,7 @@ const parsePipelineStages = (
         return false;
       }
     },
-    leave(selectorsNode) {
+    leave(selectorsNode: SyntaxNodeRef) {
       if (selectorsNode.name === 'PipelineStage') {
         if (lineFilters.length > 0) {
           pipelineStages.push(...lineFilters);
@@ -159,7 +159,7 @@ export class LogQLQuery {
     let parsedPipelineBounds: ExpressionBounds | undefined = undefined;
 
     syntaxTree.iterate({
-      enter(node) {
+      enter(node: SyntaxNodeRef) {
         if (node.name === 'Selector' && parsedMatchers.length === 0) {
           parsedMatchers = parseMatchers(syntaxTree, node, query);
 

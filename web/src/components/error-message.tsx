@@ -2,8 +2,9 @@ import {
   Alert,
   CodeBlock,
   CodeBlockCode,
-  Content,
-  ContentVariants,
+  Text,
+  TextContent,
+  TextVariants,
 } from '@patternfly/react-core';
 import React from 'react';
 import { TFunction, useTranslation } from 'react-i18next';
@@ -38,7 +39,7 @@ const queryWithNamespaceCode = (schema: Schema) =>
   `{ ${getStreamLabelsFromSchema(schema)[ResourceLabel.Namespace]} = "<namespace>"}`;
 
 const Suggestion: React.FC = ({ children }) => (
-  <Content component={ContentVariants.small}>{children}</Content>
+  <Text component={TextVariants.small}>{children}</Text>
 );
 
 const ForbiddenWithNamespace: React.FC<{ t: TFunction }> = ({ t }) => (
@@ -200,12 +201,12 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
       />
 
       {hasSuggestions ? (
-        <Content>
-          <Content component={ContentVariants.p}>{title}</Content>
+        <TextContent>
+          <Text component={TextVariants.p}>{title}</Text>
 
           {forbiddenSuggestion}
           {suggestions}
-        </Content>
+        </TextContent>
       ) : null}
     </>
   );

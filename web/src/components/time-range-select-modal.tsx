@@ -1,13 +1,11 @@
 import {
 	Alert,
 	Button,
-	DatePicker
-} from '@patternfly/react-core';
-import {
+	DatePicker,
 	Modal,
 	ModalBoxBody,
 	ModalVariant
-} from '@patternfly/react-core/deprecated';
+} from '@patternfly/react-core';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {

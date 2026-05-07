@@ -218,7 +218,7 @@ const LogsDevPage: React.FC<LogsDevPageProps> = ({ ns: namespaceFromProps }) => 
   }, [resultIsMetric]);
 
   return (
-    <PageSection hasBodyWrapper={false}>
+    <PageSection>
       <Grid hasGutter>
         <Flex justifyContent={{ default: 'justifyContentFlexEnd' }}>
           <Flex>

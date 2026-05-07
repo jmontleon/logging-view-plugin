@@ -7,7 +7,7 @@ import {
 	ChartThemeColor,
 	createContainer,
 	getThemeColors
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { Alert } from '@patternfly/react-core';
 import { InnerScrollContainer, Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import React from 'react';
@@ -21,7 +21,7 @@ import { CenteredContainer } from './centered-container';
 import './logs-metrics.css';
 import { formatValue } from './value-formatter';
 
-const colors = getThemeColors(ChartThemeColor.multiUnordered).line?.colorScale;
+const colors = (getThemeColors(ChartThemeColor.multiUnordered) as any).line?.colorScale;
 
 type MetricsData = {
   name: string;
@@ -185,7 +185,7 @@ export const LogsMetrics: React.FC<LogsMetricsProps> = ({
                 labelComponent={
                   <ChartLegendTooltip
                     legendData={toolTipData}
-                    title={(datum) =>
+                    title={(datum: any) =>
                       dateToFormat(
                         datum.x ?? 0,
                         getTimeFormatFromTimeRange(timeRangeValue),
