@@ -225,13 +225,13 @@ const BrushHandleComponent: React.FC<SelectionComponentProps> = ({ x, y, width, 
         x2={x}
         y1={y}
         y2={height + y}
-        style={{ stroke: 'var(--pf-v5-chart-color-blue-300)', strokeDasharray: '5 3' }}
+        style={{ stroke: 'var(--pf-v6-chart-color-blue-300)', strokeDasharray: '5 3' }}
       />
       <polygon
         points={`${x},${y} ${x - triangleSize},${y - triangleSize} ${x + triangleSize},${
           y - triangleSize
         }`}
-        style={{ fill: 'var(--pf-v5-chart-color-blue-300)' }}
+        style={{ fill: 'var(--pf-v6-chart-color-blue-300)' }}
       />
     </g>
   );

@@ -4,7 +4,6 @@ import {
   MenuToggleElement,
   Select,
   SelectGroup,
-  SelectList,
   SelectOption,
   SelectOptionProps,
   TextInputGroup,
@@ -167,7 +166,7 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    selectedValue: string | number | undefined,
+    selectedValue: SelectOptionProps['value'] | undefined,
   ) => {
     if (
       selectedValue &&
@@ -315,7 +314,6 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
     >
       {filterValue ? (
         <SelectGroup label={t('All Timezones')}>
-          <SelectList>
             {selectOptions.map((option, index) => (
               <SelectOption
                 key={option.value || option.children}
@@ -326,12 +324,10 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                 ref={null}
               />
             ))}
-          </SelectList>
         </SelectGroup>
       ) : (
         <>
           <SelectGroup label={t('Common Timezones')}>
-            <SelectList>
               {commonTimezoneOptions.map((option, index) => (
                 <SelectOption
                   key={option.value || option.children}
@@ -341,10 +337,8 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                   ref={null}
                 />
               ))}
-            </SelectList>
           </SelectGroup>
           <SelectGroup label={t('All Timezones')}>
-            <SelectList id="timezone-select-typeahead-listbox">
               {selectOptions.map((option, index) => (
                 <SelectOption
                   key={option.value || option.children}
@@ -354,7 +348,6 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
                   ref={null}
                 />
               ))}
-            </SelectList>
           </SelectGroup>
         </>
       )}

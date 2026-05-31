@@ -91,6 +91,7 @@ export const RefreshIntervalDropdown: React.FC<RefreshIntervalDropdownProps> = (
         isOpen={isOpen}
         onSelect={() => setIsOpen(false)}
         onOpenChange={(isOpenVal: boolean) => setIsOpen(isOpenVal)}
+        popperProps={{ appendTo: 'inline' }}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
           <MenuToggle
             isDisabled={isDisabled}

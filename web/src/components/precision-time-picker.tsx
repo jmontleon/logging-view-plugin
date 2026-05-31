@@ -4,6 +4,7 @@ import {
   Menu,
   MenuContent,
   MenuItem,
+  MenuItemProps,
   MenuList,
   Popper,
   TextInput,
@@ -86,16 +87,26 @@ export const PrecisionTimePicker: React.FC<PrecisionTimePickerProps> = ({ onChan
     closeMenu();
   };
 
-  const onDocumentClick = (event: MouseEvent | undefined) => {
-    if (
-      inputRef.current !== event?.target &&
-      !menuRef.current?.contains(event?.target as HTMLElement)
-    ) {
-      closeMenu();
-    }
-  };
+  React.useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      if (
+        inputRef.current !== event?.target &&
+        !menuRef.current?.contains(event?.target as HTMLElement)
+      ) {
+        closeMenu();
+      }
+    };
 
-  const handleMenuSelect = (_?: React.MouseEvent, itemId?: string | number) => {
+    if (isMenuOpen) {
+      document.addEventListener('click', onDocumentClick);
+    }
+
+    return () => {
+      document.removeEventListener('click', onDocumentClick);
+    };
+  }, [isMenuOpen, closeMenu]);
+
+  const handleMenuSelect = (_?: React.MouseEvent, itemId?: MenuItemProps['itemId']) => {
     if (itemId && typeof itemId === 'string') {
       handleValueChange(itemId);
     }
@@ -146,7 +157,6 @@ export const PrecisionTimePicker: React.FC<PrecisionTimePickerProps> = ({ onChan
       trigger={trigger}
       popper={popper}
       isVisible={isMenuOpen}
-      onDocumentClick={onDocumentClick}
     />
   );
 };

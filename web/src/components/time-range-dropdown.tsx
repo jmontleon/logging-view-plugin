@@ -121,6 +121,7 @@ export const TimeRangeDropdown: React.FC<TimeRangeDropdownProps> = ({
           isOpen={isOpen}
           onSelect={() => setIsOpen(false)}
           onOpenChange={(isOpenVal: boolean) => setIsOpen(isOpenVal)}
+          popperProps={{ appendTo: 'inline' }}
           toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
             <MenuToggle
               isDisabled={isDisabled}

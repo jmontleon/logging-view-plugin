@@ -250,7 +250,7 @@ const LogsDevPage: React.FC<LogsDevPageProps> = ({ ns: namespaceFromProps }) => 
                 variant="secondary"
                 data-test={TestIds.SyncButton}
                 isDisabled={isRunQueryDisabled}
-              ></Button>
+              />
             </Tooltip>
           </Flex>
         </Flex>

@@ -4,7 +4,9 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   TextInput,
+  ToolbarContent,
   ToolbarLabel,
   ToolbarLabelGroup,
   ToolbarFilter,
@@ -91,7 +93,7 @@ export const AttributeFilter: React.FC<AttributeFilterProps> = ({
 
   const handleAttributeSelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     if (typeof value === 'string') {
       setSelectedAttributeId(value);
@@ -235,6 +237,8 @@ export const AttributeFilter: React.FC<AttributeFilterProps> = ({
             </SelectList>
           </Select>
         </div>
+      </ToolbarGroup>
+      <ToolbarContent>
         {attributeList.map((attribute) => (
           <ToolbarFilter
             key={`toolbar-filter-${attribute.id}`}
@@ -246,7 +250,7 @@ export const AttributeFilter: React.FC<AttributeFilterProps> = ({
             {selectedAttributeId === attribute.id && renderAttributeValueComponent(attribute)}
           </ToolbarFilter>
         ))}
-      </ToolbarGroup>
+      </ToolbarContent>
     </>
   );
 };

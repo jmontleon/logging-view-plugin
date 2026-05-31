@@ -400,14 +400,8 @@ describe('Logs Page', () => {
     // Wait for dropdown to populate and select gitops namespace
     cy.wait(500);
 
-    // Select gitops namespace (avoid table conflicts by using first() and PatternFly v6 selectors)
-    cy.get('body').then(($body) => {
-      if ($body.find('.pf-v6-c-select__menu').length > 0) {
-        cy.get('.pf-v6-c-select__menu').contains('gitops').first().click({ force: true });
-      } else {
-        cy.contains('gitops').first().click({ force: true });
-      }
-    });
+    // Select gitops namespace (avoid table conflicts by using first())
+    cy.contains('gitops').first().click({ force: true });
 
     cy.byTestID(TestIds.LogsQueryInput).within(() => {
       cy.get('textarea')

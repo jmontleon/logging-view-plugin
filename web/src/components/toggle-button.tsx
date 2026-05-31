@@ -38,8 +38,9 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
       variant="link"
       data-test={dataTest}
       isDisabled={isDisabled}
+      icon={icon ?? null}
     >
-      {icon ?? null} {text}
+      {text}
     </Button>
   );
 };

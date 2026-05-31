@@ -212,7 +212,7 @@ const LogsPage: React.FC = () => {
                 variant="secondary"
                 data-test={TestIds.SyncButton}
                 isDisabled={isQueryEmpty}
-              ></Button>
+              />
             </Tooltip>
           </Flex>
         </Flex>

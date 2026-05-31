@@ -7,6 +7,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   Toolbar,
   ToolbarLabel,
   ToolbarLabelGroup,
@@ -153,7 +154,7 @@ export const LogsToolbar: React.FC<LogsToolbarProps> = ({
 
   const onSeveritySelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     const severityValue = (isOption(value) ? value.value : String(value)) as Severity;
 
@@ -200,41 +201,40 @@ export const LogsToolbar: React.FC<LogsToolbarProps> = ({
           />
         )}
 
-        <ToolbarGroup>
-          <ToolbarFilter
-            labels={severityFilterArray}
-            deleteLabel={onDeleteSeverityFilter}
-            deleteLabelGroup={onDeleteSeverityGroup}
-            categoryName="Severity"
-            className="lv-plugin__severity-filter"
-            data-test={TestIds.SeverityDropdown}
-          >
-            <div ref={severitySelectRef}>
-              <Select
-                aria-label="Severity"
-                toggle={toggle}
-                onSelect={onSeveritySelect}
-                placeholder={t('Severity')}
-                isOpen={isSeverityExpanded}
-              >
-                <SelectList>
-                  {availableSeverityFilters.map((severity) => (
-                    <SelectOption
-                      key={severity}
-                      value={severity}
-                      isSelected={severityFilterArray.some(
-                        (selectedSeverity) => selectedSeverity === severity,
-                      )}
-                      hasCheckbox={true}
-                    >
-                      {severity}
-                    </SelectOption>
-                  ))}
-                </SelectList>
-              </Select>
-            </div>
-          </ToolbarFilter>
-        </ToolbarGroup>
+        <ToolbarFilter
+          labels={severityFilterArray}
+          deleteLabel={onDeleteSeverityFilter}
+          deleteLabelGroup={onDeleteSeverityGroup}
+          categoryName="Severity"
+          className="lv-plugin__severity-filter"
+          data-test={TestIds.SeverityDropdown}
+        >
+          <div ref={severitySelectRef}>
+            <Select
+              aria-label="Severity"
+              toggle={toggle}
+              onSelect={onSeveritySelect}
+              placeholder={t('Severity')}
+              isOpen={isSeverityExpanded}
+              popperProps={{ appendTo: 'inline' }}
+            >
+              <SelectList>
+                {availableSeverityFilters.map((severity) => (
+                  <SelectOption
+                    key={severity}
+                    value={severity}
+                    isSelected={severityFilterArray.some(
+                      (selectedSeverity) => selectedSeverity === severity,
+                    )}
+                    hasCheckbox={true}
+                  >
+                    {severity}
+                  </SelectOption>
+                ))}
+              </SelectList>
+            </Select>
+          </div>
+        </ToolbarFilter>
 
         {enableTenantDropdown && (
           <ToolbarGroup>

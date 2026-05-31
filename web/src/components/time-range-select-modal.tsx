@@ -144,7 +144,6 @@ export const TimeRangeSelectModal: React.FC<TimeRangeSelectModalProps> = ({
       className="modal-dialog lv-plugin__time-range-modal"
       variant={ModalVariant.small}
       width="auto"
-      title="Custom time range"
       position="top"
       isOpen
       onEscapePress={onClose}
