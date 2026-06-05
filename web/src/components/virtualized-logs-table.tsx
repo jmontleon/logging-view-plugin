@@ -97,7 +97,15 @@ type VirtualizedTableBodyProps<D, R = unknown> = {
   scrollToIndex?: number;
 };
 
-const TableRow: React.FC<TableRowProps> = ({ id, index, trKey, style, className, ...props }) => {
+const TableRow: React.FC<TableRowProps> = ({
+  id,
+  index,
+  trKey,
+  style,
+  className,
+  children,
+  ...props
+}) => {
   return (
     <Tr
       {...props}
@@ -106,9 +114,11 @@ const TableRow: React.FC<TableRowProps> = ({ id, index, trKey, style, className,
       data-test-rows="resource-row"
       data-key={trKey}
       style={style}
-      className={classNames('pf-v5-c-table__tr', className)}
+      className={classNames('pf-v6-c-table__tr', className)}
       role="row"
-    />
+    >
+      {children}
+    </Tr>
   );
 };
 TableRow.displayName = 'TableRow';
@@ -187,7 +197,7 @@ VirtualizedTableBodyProps<LogTableData, any>) => {
   return (
     <VirtualTableBody
       autoHeight
-      className="pf-v5-c-table pf-v5-m-compact pf-v5-m-border-rows pf-v5-c-virtualized pf-v5-c-window-scroller"
+      className="pf-v6-c-table pf-v5-m-compact pf-v5-m-border-rows pf-v5-c-virtualized pf-v5-c-window-scroller"
       deferredMeasurementCache={cellMeasurementCache}
       rowHeight={cellMeasurementCache.rowHeight}
       height={height || 0}

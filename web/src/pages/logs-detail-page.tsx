@@ -223,9 +223,8 @@ const LogsDetailPage: React.FC<LogsDetailPageProps> = ({
                 aria-label="Refresh"
                 variant="secondary"
                 data-test={TestIds.SyncButton}
-              >
-                <SyncAltIcon />
-              </Button>
+                icon={<SyncAltIcon />}
+              />
             </Tooltip>
           </Flex>
         </Flex>

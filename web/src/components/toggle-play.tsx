@@ -1,4 +1,4 @@
-import { Button, Icon } from '@patternfly/react-core';
+import { Button } from '@patternfly/react-core';
 import { PauseIcon, PlayIcon } from '@patternfly/react-icons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,16 +22,7 @@ export const TogglePlay: React.FC<TogglePlayProps> = ({ onClick, active, isDisab
       aria-label={active ? t('Pause streaming') : t('Start streaming')}
       isDisabled={isDisabled}
       data-test={TestIds.ToogleStreamingButton}
-    >
-      {active ? (
-        <Icon size="sm">
-          <PauseIcon />
-        </Icon>
-      ) : (
-        <Icon size="sm">
-          <PlayIcon />
-        </Icon>
-      )}
-    </Button>
+      icon={active ? <PauseIcon /> : <PlayIcon />}
+    />
   );
 };

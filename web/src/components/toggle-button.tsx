@@ -23,7 +23,7 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
   isDisabled,
   'data-test': dataTest,
 }) => {
-  const icon = isToggled ? toggledIcon : untoggledIcon;
+  const iconElement = isToggled ? toggledIcon : untoggledIcon;
   const text = isToggled ? toggledText : untoggledText;
 
   const handleToggle = () => {
@@ -38,8 +38,9 @@ export const ToggleButton: React.FC<ToggleButtonProps> = ({
       variant="link"
       data-test={dataTest}
       isDisabled={isDisabled}
+      icon={iconElement ?? null}
     >
-      {icon ?? null} {text}
+      {text}
     </Button>
   );
 };

@@ -197,7 +197,7 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
 
   const handleSelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'] | undefined,
   ) => {
     const selectedValue = isOption(value) ? value.value : String(value);
 
@@ -343,9 +343,7 @@ export const SearchSelect: React.FC<SearchSelectProps> = ({
         />
         {inputValue.length > 0 && (
           <TextInputGroupUtilities>
-            <Button variant="plain" onClick={handleClear} aria-label="Clear input value">
-              <TimesIcon aria-hidden />
-            </Button>
+            <Button variant="plain" onClick={handleClear} aria-label="Clear input value" icon={<TimesIcon aria-hidden />} />
           </TextInputGroupUtilities>
         )}
       </TextInputGroup>

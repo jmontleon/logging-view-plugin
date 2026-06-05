@@ -9,6 +9,7 @@ import {
   SelectList,
   SelectOption,
 } from '@patternfly/react-core';
+import type { SelectOptionProps } from '@patternfly/react-core';
 import { isOption } from './filters/filters-from-params';
 
 interface TenantDropdownProps {
@@ -31,7 +32,7 @@ export const TenantDropdown: React.FC<TenantDropdownProps> = ({
   const onToggle = () => setIsOpen(!isOpen);
   const onSelect = (
     _: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'],
   ) => {
     const selectedValue = isOption(value) ? value.value : String(value);
     setIsOpen(false);

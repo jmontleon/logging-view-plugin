@@ -167,7 +167,7 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    selectedValue: string | number | undefined,
+    selectedValue: SelectOptionProps['value'] | undefined,
   ) => {
     if (
       selectedValue &&
@@ -286,9 +286,7 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
         />
 
         <TextInputGroupUtilities {...(!inputValue ? { style: { display: 'none' } } : {})}>
-          <Button variant="plain" onClick={onClearButtonClick} aria-label={t('Clear input value')}>
-            <TimesIcon aria-hidden />
-          </Button>
+          <Button variant="plain" onClick={onClearButtonClick} aria-label={t('Clear input value')} icon={<TimesIcon aria-hidden />} />
         </TextInputGroupUtilities>
       </TextInputGroup>
     </MenuToggle>
@@ -305,6 +303,7 @@ export const TimezoneDropdown: React.FC<TimezoneDropdownProps> = ({
       }}
       toggle={toggle}
       shouldFocusFirstItemOnOpen={false}
+      popperProps={{ appendTo: 'inline' }}
       data-test={TestIds.TimezoneDropdown}
       isScrollable
     >
